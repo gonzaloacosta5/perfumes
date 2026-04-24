@@ -1,0 +1,103 @@
+services:
+  # 1. Base de Datos
+  postgres-db:
+    image: postgres:15-alpine
+    container_name: luxe-postgres
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: postgres
+    ports:
+      - "5432:5432"
+    networks:
+      - luxe-network
+    volumes: 
+      - pgdata:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # 2. Microservicios Backend
+  ms-catalogo:
+    build: ./ms-catalogo
+    container_name: luxe-ms-catalogo
+    ports:
+      - "8081:8081"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres-db:5432/ms_catalogo_db
+      - SPRING_DATASOURCE_USERNAME=admin
+      - SPRING_DATASOURCE_PASSWORD=admin
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+    networks:
+      - luxe-network
+
+  ms-resenas:
+    build: ./ms-resenas
+    container_name: luxe-ms-resenas
+    ports:
+      - "8082:8082"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres-db:5432/ms_resenas_db
+      - SPRING_DATASOURCE_USERNAME=admin
+      - SPRING_DATASOURCE_PASSWORD=admin
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+    networks:
+      - luxe-network
+
+  ms-usuarios:
+    build: ./ms-usuarios
+    container_name: luxe-ms-usuarios
+    ports:
+      - "8083:8083"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres-db:5432/ms_usuarios_db
+      - SPRING_DATASOURCE_USERNAME=admin
+      - SPRING_DATASOURCE_PASSWORD=admin
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+    networks:
+      - luxe-network
+
+  ms-compras:
+    build: ./ms-compras
+    container_name: luxe-ms-compras
+    ports:
+      - "8084:8084"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres-db:5432/ms_compras_db
+      - SPRING_DATASOURCE_USERNAME=admin
+      - SPRING_DATASOURCE_PASSWORD=admin
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+    networks:
+      - luxe-network
+
+  # 3. Frontend
+  frontend-app:
+    build: ./frontend-app
+    container_name: luxe-frontend
+    ports:
+      - "5173:80" 
+    depends_on:
+      - ms-catalogo
+      - ms-resenas
+      - ms-usuarios
+      - ms-compras
+    networks:
+      - luxe-network
+
+networks:
+  luxe-network:
+    driver: bridge
+
+volumes:
+  pgdata:

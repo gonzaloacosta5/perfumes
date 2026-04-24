@@ -1,0 +1,540 @@
+.luxury-dashboard {
+  width: 100vw;
+  min-height: 100vh;
+  margin-left: calc(-50vw + 50%);
+  background: radial-gradient(circle at 50% 0%, #1a1a24 0%, #08080c 70%, #000000 100%);
+  color: #f3f4f6;
+  font-family: 'Helvetica Neue', 'Segoe UI', sans-serif;
+  padding: 4rem 2rem;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.dashboard-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.luxury-header {
+  display: grid;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4rem;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  padding-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.header-titles h1 {
+  font-size: 2.8rem;
+  font-weight: 300;
+  letter-spacing: 4px;
+  color: #ffffff;
+  margin: 0 0 0.5rem 0;
+}
+
+.header-titles p {
+  font-size: 1.1rem;
+  color: #9ca3af;
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+.upload-section .upload-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed rgba(212, 175, 55, 0.5);
+  padding: 1.5rem;
+  border-radius: 12px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+
+.upload-box h3 {
+  margin: 0 0 1rem 0;
+  font-size: 0.95rem;
+  color: #d1d5db;
+  font-weight: 400;
+}
+
+.upload-btn {
+  background: rgba(212, 175, 55, 0.1);
+  color: #d4af37;
+  border: 1px solid #d4af37;
+  padding: 0.6rem 1.2rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+.upload-btn:hover {
+  background: #d4af37;
+  color: #000;
+}
+
+.luxury-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 3rem;
+  margin-bottom: 5rem;
+}
+
+.luxury-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.luxury-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+  border-color: rgba(212, 175, 55, 0.4);
+}
+
+.card-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 350px;
+  overflow: hidden;
+}
+
+.perfume-image-fallback {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #111115 0%, #2a2a35 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: rgba(212, 175, 55, 0.3);
+  font-size: 8rem;
+  font-family: 'Times New Roman', serif;
+  transition: transform 0.7s ease;
+}
+
+.perfume-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.luxury-card:hover .perfume-img {
+  transform: scale(1.05);
+}
+
+.luxury-card:hover .perfume-image-fallback {
+  transform: scale(1.05);
+}
+
+.favorite-toggle-btn {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  background: rgba(0, 0, 0, 0.4);
+  border: none;
+  padding: 0.5rem;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.favorite-toggle-btn:hover {
+  transform: scale(1.1);
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.perfume-profile-pill {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  padding: 0.4rem 1rem;
+  border-radius: 30px;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.card-content {
+  padding: 2rem;
+}
+
+.card-header {
+  margin-bottom: 1rem;
+}
+
+.perfume-name {
+  font-size: 1.8rem;
+  font-weight: 400;
+  margin: 0 0 0.3rem 0;
+  color: #ffffff;
+}
+
+.perfume-brand {
+  font-size: 1rem;
+  color: #9ca3af;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin: 0 0 1rem 0;
+}
+
+.perfume-price {
+  color: #d4af37;
+  font-size: 1.2rem;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 2rem;
+}
+
+.card-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.btn-primary, .btn-secondary {
+  padding: 0.8rem 1.5rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 1px;
+  flex: 1;
+}
+
+.btn-primary {
+  background: #ffffff;
+  color: #000000;
+  border: none;
+  font-weight: 500;
+}
+
+.btn-primary:hover {
+  background: #d4af37;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-secondary:hover {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #111115;
+  width: 90%;
+  max-width: 600px;
+  border-radius: 16px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  position: relative;
+  padding: 3rem;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+}
+
+.close-btn {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: none;
+  border: none;
+  color: #9ca3af;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.close-btn:hover {
+  color: #ffffff;
+}
+
+.gold-stars {
+  color: #d4af37;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+}
+
+.modal-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.modal-header h2 {
+  margin: 0 0 0.5rem 0;
+  font-weight: 400;
+}
+
+.modal-brand {
+  color: #d4af37;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+.modal-body h3 {
+  font-weight: 300;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.modal-review-card {
+  background: rgba(255,255,255,0.03);
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.mr-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+}
+
+.mr-comment {
+  color: #d1d5db;
+  font-style: italic;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.detail-page-content {
+  max-width: 1100px;
+  width: 95%;
+  height: 85vh;
+  padding: 0;
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+  background: #08080c;
+}
+
+.detail-left {
+  flex: 1;
+  position: relative;
+  background: #000;
+}
+.detail-left img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-right {
+  flex: 1.2;
+  padding: 3rem;
+  overflow-y: auto;
+}
+
+.detail-close-btn {
+  z-index: 10;
+  background: rgba(0,0,0,0.5);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.detail-header {
+  text-align: left;
+  margin-bottom: 2rem;
+}
+.detail-header h2 { font-size: 2.5rem; margin-top: 0.2rem; }
+.detail-price { color: #fff; font-size: 1.8rem; font-weight: 300; display: block; margin-top: 0.5rem; }
+
+.perfume-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin: 2rem 0;
+  background: rgba(255,255,255,0.02);
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid rgba(212,175,55,0.2);
+}
+
+.spec-item { display: flex; flex-direction: column; gap: 0.25rem; }
+.spec-label { color: #9ca3af; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+.spec-value { color: #fff; font-size: 1rem; }
+.detail-seasons { color: #d4af37; }
+
+.detail-notes {
+  margin-bottom: 2.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.detail-notes p { color: #d1d5db; font-size: 1.05rem; line-height: 1.6; margin-top: 0.5rem; }
+
+.olfactory-pyramid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.pyramid-level {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  border-left: 3px solid #d4af37;
+}
+
+.pyramid-level p {
+  color: #fff;
+  font-size: 1.05rem;
+  margin-top: 0.3rem;
+}
+
+.note-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+
+.note-tag {
+  background: rgba(212, 175, 55, 0.08);
+  color: #d4af37;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  text-transform: capitalize;
+  transition: all 0.3s ease;
+}
+
+.note-tag:hover {
+  background: rgba(212, 175, 55, 0.2);
+  border-color: rgba(212, 175, 55, 0.6);
+}
+
+.smart-author p {
+  color: #9ca3af;
+  font-size: 1rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 0;
+}
+
+.empty-state-text {
+  color: #d1d5db;
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+}
+
+.btn-primary.highlight {
+  background: #d4af37;
+  color: #000;
+  padding: 1rem 2rem;
+  font-weight: 600;
+}
+
+.add-more-btn {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.review-form {
+  background: rgba(255, 255, 255, 0.02);
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #9ca3af;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group textarea {
+  width: 100%;
+  padding: 0.8rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  color: #fff;
+  font-family: inherit;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #d4af37;
+}
+
+.form-group textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.file-input {
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.detail-actions {
+  margin-top: 3rem;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 2rem;
+}
+
+.buy-large-btn {
+  width: 100%;
+  padding: 1.2rem;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-radius: 8px;
+  font-weight: 600;
+}
